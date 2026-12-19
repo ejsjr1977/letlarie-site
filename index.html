@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let Larie — doces, bolos e cookies</title>
+<meta name="description" content="Doceria artesanal em família em João Pessoa. Encomende cookies, brigadeiros, caixinhas e bolos e envie seu pedido pelo WhatsApp.">
+<meta name="theme-color" content="#f2dcc5">
+<link rel="icon" type="image/png" href="img/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Let Larie — doces, bolos e cookies">
+<meta property="og:description" content="Encomende cookies, brigadeiros, caixinhas e bolos e envie seu pedido pelo WhatsApp.">
+<meta property="og:image" content="img/hero-brigadeiros.jpg">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: carinhosa, caseira, de confeitaria — poucas cores, muito ar.
+   IDEA: o cardápio impresso da Let Larie virando balcão de encomendas.
+   PICTURE: polaroides das fotos reais dos doces, levemente inclinadas.
+   COLOUR and TYPE: pêssego #f2dcc5, chocolate #5a2f17, caramelo #c08457; Lobster Two + Nunito.
+   LAYOUT: topo com logo e polaroides, abas de categoria, cards de produto, sacola lateral. */
+:root{color-scheme:light dark;--bg:light-dark(#f2dcc5,#24150e);--card:light-dark(#fbf3ea,#33201a);--ink:light-dark(#4a2614,#f3e3d1);--soft:light-dark(#7d5a45,#cdb29c);--car:light-dark(#b06f3f,#e0a473);--line:light-dark(#e3c6a8,#4b3127);--choc:light-dark(#5a2f17,#e0a473);--onchoc:light-dark(#fff7ef,#24150e);--tag:light-dark(#8aa1b4,#a9bccc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lobster Two",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0;color:var(--choc)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--car);outline-offset:2px}
+.btn{min-height:44px;border:0;border-radius:999px;padding:10px 22px;background:var(--choc);color:var(--onchoc);font-weight:800}
+.ghost{background:transparent;color:var(--choc);border:2px solid var(--choc)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px)}
+.top img{height:34px;width:auto}.top nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+.top nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px}
+.top nav a:hover{background:var(--card)}
+.bag{position:relative;flex:none}.bag b{position:absolute;top:-4px;right:-4px;background:var(--car);color:#fff;border-radius:999px;font-size:13px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 5px}
+@media(max-width:600px){
+ .top{flex-wrap:wrap;gap:6px 12px;padding-bottom:4px}.top img{height:28px}.bag{margin-left:auto}
+ .top nav{order:3;flex-basis:100%;display:flex;justify-content:space-between;gap:4px;overflow:visible}
+ .top nav a{padding:10px 8px;font-size:14.5px}.top nav a.sec{display:none}
+ html{scroll-padding-top:120px}}
+</style>
+<header class="top">
+  <img src="img/logo.png" alt="Let Larie">
+  <nav aria-label="Categorias"><a href="#cookies">Cookies</a><a href="#brigadeiros">Brigadeiros</a><a href="#caixinhas">Caixinhas</a><a href="#bolos">Bolos</a><a class="sec" href="#info">Entregas e pagamento</a><a class="sec" href="#quem-somos">Quem somos</a></nav>
+  <button class="btn bag" id="openBag" aria-label="Abrir sacola">Sacola <b id="count">0</b></button>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.brand{margin-bottom:20px}.brand img{width:min(380px,80%);height:auto;display:block}
+.brand span{display:block;color:var(--tag);font-weight:600;letter-spacing:.06em;font-size:clamp(17px,2vw,22px);margin-top:6px;padding-left:clamp(20px,3vw,40px)}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{color:var(--soft);max-width:34em;margin:14px 0 22px}
+.pics{position:relative;aspect-ratio:5/4}
+.pol{position:absolute;background:#fbf8f3;padding:10px 10px 34px;box-shadow:0 10px 30px rgba(60,30,10,.22);width:46%}
+.pol img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.pol span{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-family:"Lobster Two",serif;color:#5a2f17;font-size:17px}
+.p1{left:2%;top:6%;transform:rotate(-6deg)}.p2{left:30%;top:0;transform:rotate(3deg);z-index:2}.p3{right:0;top:14%;transform:rotate(7deg)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.pics{aspect-ratio:6/5}}
+</style>
+<section class="band"><div class="wrap hero">
+  <div>
+    <div class="brand"><img src="img/logo.png" alt="Let Larie"><span>doces, bolos e cookies</span></div>
+    <h1>Encomende seus doces sem sair de casa</h1>
+    <p>Escolha cookies, brigadeiros, caixinhas e bolos, monte sua sacola e envie o pedido pronto pelo WhatsApp. A gente confirma a data, a entrega e o pagamento com você.</p>
+    <a class="btn" href="#cookies" style="display:inline-grid;place-items:center;text-decoration:none">Ver cardápio</a>
+  </div>
+  <div class="pics" aria-hidden="true">
+    <div class="pol p1"><img src="img/bolo-brigadeiros.jpg" alt=""><span>Lady Mary</span></div>
+    <div class="pol p2"><img src="img/hero-brigadeiros.jpg" alt=""><span>Brigadeiros</span></div>
+    <div class="pol p3"><img src="img/cookie-red-velvet.jpg" alt=""><span>Cookies</span></div>
+  </div>
+</div></section>
+
+<style>
+.cat{border-top:1px solid var(--line)}.cat h2{font-size:clamp(32px,4vw,44px)}
+.cat .lead{color:var(--soft);margin:8px 0 22px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 0 var(--line)}
+.card>img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card .in{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:24px}.card .d{color:var(--soft);margin:0;font-size:15px}
+.card label{font-size:14px;font-weight:700;display:grid;gap:4px}
+.card select,.card input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);width:100%}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.price{font-weight:800;font-size:20px;white-space:nowrap;color:var(--choc)}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.step button{width:44px;height:44px;border:0;background:none;font-size:20px;font-weight:800;color:var(--choc)}
+.step output{min-width:34px;text-align:center;font-weight:800}
+.add{margin-left:auto}.note{font-size:13px;color:var(--soft);margin:0}
+.ask{color:var(--car);font-weight:800;font-size:15px;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.ph{aspect-ratio:4/3;display:grid;place-content:center;gap:10px;text-align:center;padding:20px;background:radial-gradient(circle at 50% 120%,#c08457 0 30%,transparent 31%),#5a2f17;color:#f6e3cf}
+.ph b{font:700 clamp(30px,4vw,38px)/1.05 "Lobster Two",Georgia,serif}.ph small{font-size:14px;opacity:.85;max-width:22em;margin:0 auto}
+.phs{width:56px;height:56px;border-radius:10px;background:#5a2f17}
+</style>
+<main id="menu"></main>
+
+<style>
+.info .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,3vw,40px);margin-top:18px}
+.info h3{font-size:26px;margin-bottom:6px}.info ul{padding-left:20px;margin:0}.info li{margin-bottom:8px}
+.pix{display:inline-block;background:var(--card);border-radius:10px;padding:6px 12px;font-weight:800;white-space:nowrap;margin:4px 0}
+.cp{min-height:36px;border:2px solid var(--choc);background:none;color:var(--choc);border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:center}
+.story img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:18px}
+.story p{max-width:38em}
+@media(max-width:700px){.story{grid-template-columns:1fr}.story img{aspect-ratio:3/4;object-position:50% 50%}}
+footer{text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer img{height:44px;width:auto;margin-bottom:6px}
+</style>
+<section class="band cat info" id="info"><div class="wrap">
+  <h2>Antes de encomendar</h2>
+  <div class="cols">
+    <div><h3>Prazos e pedidos</h3><ul>
+      <li>Funcionamos de segunda a sábado; aos sábados, até as 13h. Não funcionamos aos domingos.</li>
+      <li>Brigadeiros e presentes: encomendas com <strong>3 dias</strong> de antecedência. Acima de 400 doces, no mínimo <strong>7 dias</strong>.</li>
+      <li>Bolos: <strong>1 dia</strong> de antecedência.</li>
+      <li>Cookies a pronta entrega: mínimo de 3 unidades. Presentes com cookies: 2 dias de antecedência.</li>
+      <li>Brigadeiros: mínimo de 25 unidades por sabor. No cento, até 4 sabores. Especiais com recheio: mínimo de 20 por sabor.</li>
+      <li>Todos os doces pesam 18 g. Forminhas marrons com pétalas brancas.</li>
+      <li>Caixinhas sortidas: sextas e sábados, até 13h.</li>
+    </ul></div>
+    <div><h3>Entregas e retiradas</h3><ul>
+      <li>Entregamos, quando possível, em João Pessoa, Bayeux, Cabedelo e Santa Rita, pela tarifa do carro Uber.</li>
+      <li>Ou retirada no local.</li>
+      <li>As caixinhas semanais podem ser retiradas na sexta ou no sábado, ou a entrega pode ser combinada.</li>
+    </ul></div>
+    <div><h3>Pagamento</h3><ul>
+      <li>Pix (escolha uma das chaves):<br><span class="pix">(83) 99103-7450</span> <button type="button" class="cp" data-cp="83991037450">Copiar</button><br><span class="pix">CNPJ 49.736.778/0001-52</span> <button type="button" class="cp" data-cp="49736778000152">Copiar</button></li>
+      <li>Dinheiro, cartão ou link para pagamento com cartão.</li>
+      <li>Encomendas: 50% de entrada no ato da reserva e o restante na entrega.</li>
+      <li>Cookies a pronta entrega: pagamento do valor integral.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band cat" id="quem-somos"><div class="wrap story">
+  <img src="img/familia.jpg" alt="A família da Let Larie" loading="lazy">
+  <div>
+    <h2>Quem somos</h2>
+    <p>Mary sempre gostou de fazer docinhos. A marca começou como “Delícias da Lari”, por causa da nossa primeira filha, Larissa, que ajudava nos brigadeiros. Depois veio a Letícia, e um irmão querido, fiel degustador do nosso bolo de chocolate, nos presenteou com um nome novo que reunisse as duas.</p>
+    <p>Assim nasceu a <strong>Let Larie</strong>: “Let” de Letícia e “Larie” de Larissa, inspirada na delicadeza das pâtisseries francesas. A marca traz a assinatura da Mary.</p>
+    <p>Somos uma empresa online e familiar. Prezamos por um bom produto e um bom atendimento, e queremos transformar belos momentos em doces experiências.</p>
+  </div>
+</div></section>
+<footer class="band"><img src="img/logo.png" alt="Let Larie"><br>Let Larie · doces, bolos e cookies · CNPJ 49.736.778/0001-52<br>Pedidos confirmados pelo WhatsApp · Valores sujeitos a alteração sem aviso prévio.</footer>
+
+<style>
+.shade{position:fixed;inset:0;background:rgba(30,15,8,.45);z-index:30;display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:31;transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column}
+body.open .shade{display:block}body.open .drawer{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}.dh h2{font-size:32px}
+.db{overflow-y:auto;padding:16px 18px;flex:1}
+.line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line img{width:56px;height:56px;object-fit:cover;border-radius:10px}.line small{display:block;color:var(--soft)}
+.line .step button{width:36px;height:36px}.x{border:0;background:none;color:var(--soft);text-decoration:underline;min-height:32px;padding:0}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:20px;margin:14px 0 4px}
+.f{display:grid;gap:12px;margin-top:12px}.f label{font-weight:700;font-size:14px;display:grid;gap:4px}
+.f input,.f select,.f textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);width:100%}
+.warn{background:light-dark(#fff1d6,#4a3218);border-radius:10px;padding:10px 12px;font-size:14px;margin:0}
+.warn:empty{display:none}.empty{color:var(--soft);text-align:center;padding:30px 0}
+.send{display:grid;place-items:center;text-decoration:none;width:100%;margin-top:4px}
+</style>
+<style>
+.fbar{display:none}
+@media(max-width:600px){
+ .fbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:25;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:54px;padding:12px 20px;border:0;border-radius:999px;background:var(--choc);color:var(--onchoc);font-weight:800;font-size:16px;box-shadow:0 8px 24px rgba(40,20,10,.3)}
+ .fbar[hidden],body.open .fbar{display:none}
+ body.has-bag{padding-bottom:84px}}
+</style>
+<button class="fbar" id="fbar" type="button" hidden><span id="fbarL">Ver sacola</span><span id="fbarR"></span></button>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Sacola">
+  <div class="dh"><h2>Sua sacola</h2><button class="btn ghost" id="closeBag">Fechar</button></div>
+  <div class="db">
+    <div id="lines"></div>
+    <div id="checkout" hidden>
+      <div class="tot"><span>Total dos produtos</span><span id="total">R$ 0,00</span></div>
+      <p class="note" id="totNote"></p>
+      <p class="warn" id="rules" style="margin-top:10px"></p>
+      <form class="f" id="form" novalidate>
+        <label>Seu nome<input id="nome" autocomplete="name" required></label>
+        <label>Data desejada<input type="date" id="data" required></label>
+        <p class="note">Segunda a sexta; sábado até as 13h. Não funcionamos aos domingos.</p>
+        <label>Como vai receber?<select id="entrega"><option>Retirada no local</option><option>Entrega por Uber (tarifa do Uber)</option></select></label>
+        <label id="endW" hidden>Endereço de entrega (João Pessoa, Bayeux, Cabedelo ou Santa Rita)<input id="endereco" autocomplete="street-address"></label>
+        <label>Forma de pagamento<select id="pag"><option>Pix</option><option>Link para pagamento com cartão</option><option>Cartão na entrega</option><option>Dinheiro</option></select></label>
+        <p class="note" id="payNote">Trabalhamos com 50% de entrada na reserva e o restante na entrega.</p>
+        <label>Observações<textarea id="obs" rows="3" placeholder="Ex.: sabores do cento, mensagem do presente, horário"></textarea></label>
+        <p class="warn" id="err" role="alert"></p>
+        <a class="btn send" id="send" href="#" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
+      </form>
+    </div>
+  </div>
+</aside>
+
+<script src="precos.js"></script>
+<script>
+{
+const P = window.LL_PRECOS.itens;
+const WHATSAPP = "5583991037450";
+const R = v => "R$ " + v.toFixed(2).replace(".", ",");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cookieSab = ["Tradicional com chocolate","Chocolate com chocolate","Chocolate com ninho","Café","Chocolate com caramelo salgado","Limão siciliano com frutas vermelhas","Oreo","Red velvet","Bem-casado"];
+const gour = ["Ninho com nutella","Doce de leite com banana caramelizada","Churros","Coco queimado","Romeu e Julieta","Surpresa de uva","Crocante de amendoim com nutella","Café","Caramelo salgado","Beijinho","Casadinho"];
+const espe = ["Tradicional","Oreo","Crème brûlée"];
+const rech = ["Ninho com cápsula de chocolate e geleia de morango","Café com cápsula de caramelo","Red velvet com cápsula de cream cheese"];
+const massas = ["Chocolate","Massa branca","Coco queimado"], cobs = ["Chocolate","Chocolate branco","Leite ninho","Coco queimado"];
+// lead = dias de antecedência; price null = valor a combinar
+const cats = [
+ {id:"cookies",t:"Cookies",lead:"Cookies artesanais recheados. Assados para pronta entrega (mínimo de 3) ou congelados para assar em casa.",items:[
+  {id:"bfestas",n:"Cookie Boas Festas!",img:"boas-festas-noel",imgFor:o=>({"Caixa Papai Noel":"boas-festas-noel","Caixa gaveta":"boas-festas-gaveta","Caixa com visor":"boas-festas-visor"})[o.Caixa],until:"2026-12-12",
+   d:"Cookie red velvet com gotas de chocolate na caixinha temática de Natal. Ideal para lembrancinhas, amigo secreto e equipes de trabalho. Encomendas até 12/12, com 1 dia de antecedência; retirada a combinar.",unit:"cx.",min:1,stepN:1,lead:1,
+   opts:[["Caixa",["Caixa Papai Noel","Caixa gaveta","Caixa com visor"]]],price:o=>o.Caixa==="Caixa com visor"?P.boasFestasVisor.p:P.boasFestas.p},
+  {id:"cookie",n:"Cookie recheado",img:"cookie-ninho",defOpt:{Sabor:"Chocolate com ninho"},imgFor:o=>({"Tradicional com chocolate":"cookie-recheado","Bem-casado":"cookie-mesclado","Café":"cookie-cafe","Oreo":"cookie-oreo","Limão siciliano com frutas vermelhas":"cookie-limao","Chocolate com chocolate":"cookie-chocolate-chocolate","Chocolate com ninho":"cookie-ninho","Chocolate com caramelo salgado":"cookie-caramelo","Red velvet":"cookie-red-velvet"})[o.Sabor]||"cookies-lata",d:`Avulso assado ${R(P.cookieAssado.p)} · Congelado ${R(P.cookieCongelado.p)} a unidade.`,unit:"un.",min:1,stepN:1,lead:0,
+   opts:[["Sabor",cookieSab],["Tipo",["Assado","Congelado"]]],price:o=>o.Tipo==="Assado"?P.cookieAssado.p:P.cookieCongelado.p},
+  {id:"pcookie",n:"Cookies para presente",img:"latinha-cookies-2",d:"Caixinha ou latinha com cookies, personalizada do seu jeito. Pedido com 2 dias de antecedência. Conte os detalhes nas observações.",unit:"un.",min:1,stepN:1,lead:2,
+   opts:[["Embalagem",["Latinha","Caixinha"]]],price:()=>null}]},
+ {id:"brigadeiros",t:"Brigadeiros",lead:`Vendidos de 25 em 25 unidades por sabor. O cento sai por ${R(P.brigGourmet.p*100)} (gourmet) ou ${R(P.brigEspecial.p*100)} (especiais), com até 4 sabores.`,items:[
+  {id:"gour",n:"Brigadeiros gourmet",img:"brigadeiros-gourmet-ninho",d:`Cento ${R(P.brigGourmet.p*100)} · cada 25 unidades ${R(P.brigGourmet.p*25)}.`,unit:"un.",min:25,stepN:25,lead:3,opts:[["Sabor",gour]],price:()=>P.brigGourmet.p},
+  {id:"espe",n:"Brigadeiros especiais",img:"brigadeiros-tradicional",imgFor:o=>o.Sabor==="Crème brûlée"?"brigadeiro-creme-brulee":"brigadeiros-tradicional",d:`Cento ${R(P.brigEspecial.p*100)} · cada 25 unidades ${R(P.brigEspecial.p*25)}.`,unit:"un.",min:25,stepN:25,lead:3,opts:[["Sabor",espe]],price:()=>P.brigEspecial.p},
+  {id:"rech",n:"Especial com recheio",img:null,ph:"Especial<br>com recheio",phs:"cápsula recheada de morango, caramelo ou cream cheese",d:`${R(P.brigRecheio.p)} a unidade, com cápsula recheada. Mínimo de 20 por sabor.`,unit:"un.",min:20,stepN:1,lead:3,opts:[["Sabor",rech]],price:()=>P.brigRecheio.p}]},
+ {id:"caixinhas",t:"Caixinhas",lead:"Com brigadeiros tradicionais ou gourmet: sortidas com os sabores da semana, ou personalizadas para presentear.",items:[
+  {id:"sort",n:"Caixinha sortida",img:"caixinha-sortida-2",ask:"Olá, Let Larie! Quais são os sabores da caixinha sortida desta semana?",askT:"Consulte os sabores da semana",d:"Brigadeiros de 18 g, 3 a 4 sabores da produção da semana. Sextas e sábados, até 13h.",unit:"cx.",min:1,stepN:1,lead:0,
+   opts:[["Tamanho",["12 brigadeiros","25 brigadeiros"]]],price:o=>o.Tamanho.startsWith("12")?P.caixinha12.p:P.caixinha25.p},
+  {id:"pres",n:"Caixinha para presente",img:"presente-amor",d:"Personalizada de acordo com a sua preferência. Conte os detalhes nas observações.",unit:"cx.",min:1,stepN:1,lead:3,opts:[],price:()=>null}]},
+ {id:"bolos",t:"Bolos",lead:"Encomende com 1 dia de antecedência. Entre 800 g e 1 kg, serve em média de 8 a 10 pessoas. O de chocolate com cobertura de chocolate é o nosso “Lady Mary”.",items:[
+  {id:"bcom",n:"Bolo coberto com brigadeiros",img:"bolo-brigadeiros-lado",d:"Finalizado com brigadeiros ao redor, que podem formar uma mensagem como \"Parabéns\".",unit:"un.",min:1,stepN:1,lead:1,opts:[["Massa",massas],["Cobertura",cobs]],price:()=>P.boloCom.p},
+  {id:"bsem",n:"Bolo sem brigadeiros",img:"bolo-sem-chocolate-2",imgFor:o=>({"Chocolate":"bolo-sem-chocolate-2","Massa branca":"bolo-massa-branca","Coco queimado":"bolo-sem-coco-2"})[o.Massa],d:"Massa e cobertura à sua escolha.",unit:"un.",min:1,stepN:1,lead:1,opts:[["Massa",massas],["Cobertura",cobs]],price:()=>P.boloSem.p},
+  {id:"kit",n:"Kit bolo + 25 brigadeiros",img:"kit-chocolate",imgFor:o=>({"Chocolate":"kit-chocolate","Massa branca":"kit-massa-branca","Coco queimado":"kit-coco"})[o.Massa],d:"Bolo sem brigadeiros com uma caixinha de 25 brigadeiros em 2 sabores à sua escolha. Encomenda com 3 dias de antecedência.",unit:"kit",min:1,stepN:1,lead:3,
+   dyn:{on:"Brigadeiros",map:{Gourmet:gour,Especiais:espe},targets:["Sabor 1","Sabor 2"]},
+   opts:[["Massa",massas],["Cobertura",cobs],["Brigadeiros",["Gourmet","Especiais"]],["Sabor 1",gour],["Sabor 2",gour]],price:o=>o.Brigadeiros==="Gourmet"?P.kitGourmet.p:P.kitEspecial.p}]}
+];
+const hoje = (()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");})();
+cats.forEach(c=>c.items=c.items.filter(i=>!i.until||hoje<=i.until));
+const pic = (it,o) => it.imgFor? it.imgFor(o) : it.img;
+const all = {}; cats.forEach(c=>c.items.forEach(i=>all[i.id]=i));
+const BRIG = ["gour","espe","rech"];
+const menu = document.getElementById("menu");
+menu.innerHTML = cats.map(c=>`<section class="band cat" id="${c.id}"><div class="wrap"><h2>${c.t}</h2><p class="lead">${c.lead}</p><div class="grid">${c.items.map(i=>`
+ <article class="card" data-id="${i.id}">${i.img?`<img src="img/${i.img}.jpg" alt="${esc(i.n)}" loading="lazy">`:`<div class="ph" role="img" aria-label="${esc(i.n)}"><b>${i.ph}</b><small>${i.phs}</small></div>`}<div class="in"><h3>${i.n}</h3><p class="d">${i.d}</p>${i.ask?`<a class="ask" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(i.ask)}" target="_blank" rel="noopener">${i.askT} pelo WhatsApp</a>`:""}
+ ${i.opts.map(([l,vs])=>`<label>${l}<select data-o="${l}">${vs.map(v=>`<option${i.defOpt&&i.defOpt[l]===v?" selected":""}>${esc(v)}</option>`).join("")}</select></label>`).join("")}
+ <div class="row"><span class="price"></span><div class="step"><button type="button" data-s="-1" aria-label="Menos">−</button><output>${i.min}</output><button type="button" data-s="1" aria-label="Mais">+</button></div>
+ <button class="btn add" type="button">Adicionar</button></div></div></article>`).join("")}</div></div></section>`).join("");
+
+const readOpts = card => { const o={}; card.querySelectorAll("select").forEach(s=>o[s.dataset.o]=s.value); return o; };
+const lineVal = (it,o,q) => { const p=it.price(o); return p===null?null:p*q; };
+const money = v => v===null?"A combinar":R(v);
+const refreshCard = card => { const it=all[card.dataset.id]; if(it.imgFor) card.querySelector("img").src="img/"+pic(it,readOpts(card))+".jpg"; card.querySelector(".price").textContent=money(lineVal(it,readOpts(card),+card.querySelector("output").value)); };
+document.querySelectorAll(".card").forEach(refreshCard);
+const fillDyn = c => { const it=all[c.dataset.id]; if(!it.dyn) return; const v=c.querySelector(`select[data-o="${it.dyn.on}"]`).value, list=it.dyn.map[v];
+  it.dyn.targets.forEach((t,k)=>{ const sel=c.querySelector(`select[data-o="${t}"]`); sel.innerHTML=list.map(x=>`<option>${esc(x)}</option>`).join(""); sel.selectedIndex=Math.min(k,list.length-1); }); };
+document.querySelectorAll(".card").forEach(c=>{ fillDyn(c); refreshCard(c); });
+menu.addEventListener("change", e=>{ const c=e.target.closest(".card"); if(!c) return; const it=all[c.dataset.id]; if(it.dyn && e.target.dataset.o===it.dyn.on) fillDyn(c); refreshCard(c); });
+menu.addEventListener("click", e=>{
+  const c=e.target.closest(".card"); if(!c) return; const it=all[c.dataset.id], out=c.querySelector("output");
+  if(e.target.dataset.s){ out.value=Math.max(it.min,+out.value+it.stepN*+e.target.dataset.s); refreshCard(c); }
+  if(e.target.classList.contains("add")){ add(it.id, readOpts(c), +out.value); e.target.textContent="Adicionado ✓"; setTimeout(()=>e.target.textContent="Adicionar",1200); }
+});
+
+let cart=[]; try{ cart=JSON.parse(localStorage.getItem("letlarie-sacola2")||"[]").filter(l=>all[l.id]); }catch(_){}
+const save=()=>{ try{ localStorage.setItem("letlarie-sacola2",JSON.stringify(cart)); }catch(_){} };
+function add(id,o,q){ const k=id+JSON.stringify(o); const f=cart.find(l=>l.k===k); if(f) f.q+=q; else cart.push({k,id,o,q}); save(); render(); }
+const lineTxt = l => Object.values(l.o).join(" · ");
+const total = () => cart.reduce((s,l)=>s+(lineVal(all[l.id],l.o,l.q)||0),0);
+const soPronta = () => cart.length>0 && cart.every(l=>l.id==="cookie");
+const hasCombinar = () => cart.some(l=>all[l.id].price(l.o)===null);
+const $=id=>document.getElementById(id);
+
+const brigTotal = () => cart.filter(l=>BRIG.includes(l.id)).reduce((s,l)=>s+l.q,0);
+const leadDays = () => brigTotal()>400 ? 7 : cart.reduce((m,l)=>Math.max(m,all[l.id].lead),0);
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const closedToday = () => { const n=new Date(); return n.getDay()===0 || (n.getDay()===6 && n.getHours()>=13); };
+const minDate = () => { const d=new Date(); d.setDate(d.getDate()+leadDays()); if(leadDays()===0 && closedToday()) d.setDate(d.getDate()+1); while(d.getDay()===0) d.setDate(d.getDate()+1); return iso(d); };
+function rules(){
+  const w=[], ck=cart.filter(l=>l.id==="cookie"&&l.o.Tipo==="Assado").reduce((s,l)=>s+l.q,0);
+  if(ck && ck<3) w.push(`Cookies assados: pedido mínimo de 3 unidades (você tem ${ck}).`);
+  if(cart.filter(l=>["gour","espe"].includes(l.id)).length>4) w.push("No cento cabem até 4 sabores. Confira as quantidades com a loja.");
+  return w;
+}
+
+function render(){
+  $("count").textContent=cart.length;
+  { const n=cart.length; $("fbar").hidden=!n; document.body.classList.toggle("has-bag",!!n);
+    $("fbarL").textContent=`Ver sacola · ${n} ${n===1?"item":"itens"}`; $("fbarR").textContent=R(total())+(hasCombinar()?" +":""); }
+  $("lines").innerHTML = cart.length? cart.map((l,i)=>{const it=all[l.id];return `<div class="line">${it.img?`<img src="img/${pic(it,l.o)}.jpg" alt="">`:`<span class="phs"></span>`}<div><strong>${esc(it.n)}</strong><small>${esc(lineTxt(l))}</small><small>${l.q} ${it.unit} · ${money(lineVal(it,l.o,l.q))}</small><button class="x" data-del="${i}">Remover</button></div>
+   <div class="step"><button data-q="${i}" data-s="-1" aria-label="Menos">−</button><output>${l.q}</output><button data-q="${i}" data-s="1" aria-label="Mais">+</button></div></div>`}).join("")
+   : `<p class="empty">Sua sacola está vazia.<br>Escolha seus doces no cardápio.</p>`;
+  $("payNote").textContent = soPronta()? "Cookies a pronta entrega: pagamento do valor integral." : "Trabalhamos com 50% de entrada na reserva e o restante na entrega.";
+  $("checkout").hidden=!cart.length; $("total").textContent=R(total());
+  $("totNote").textContent = hasCombinar()? "Itens personalizados têm valor a combinar e não entram no total." : "";
+  $("rules").textContent=rules().join(" "); $("data").min=minDate(); buildLink();
+}
+$("lines").addEventListener("click",e=>{
+  const t=e.target;
+  if(t.dataset.del){ cart.splice(+t.dataset.del,1); }
+  else if(t.dataset.q){ const l=cart[+t.dataset.q], it=all[l.id]; l.q+=it.stepN*+t.dataset.s; if(l.q<it.min) cart.splice(+t.dataset.q,1); }
+  else return; save(); render();
+});
+
+const br = s => s.split("-").reverse().join("/");
+function message(){
+  const L=["Olá, Let Larie! Quero fazer uma encomenda:",""];
+  cart.forEach(l=>{const it=all[l.id]; L.push(`• ${l.q} ${it.unit} ${it.n}${lineTxt(l)?" — "+lineTxt(l):""}: ${money(lineVal(it,l.o,l.q))}`);});
+  L.push("",`Total dos produtos: ${R(total())}${hasCombinar()?" + itens a combinar":""}`,`Nome: ${$("nome").value.trim()}`,`Data desejada: ${$("data").value?br($("data").value):"-"}`,`Entrega: ${$("entrega").value}`);
+  if(!$("endW").hidden) L.push(`Endereço: ${$("endereco").value.trim()}`);
+  L.push(`Pagamento: ${$("pag").value} (${soPronta()?"valor integral, pronta entrega":"50% de entrada na reserva"})`); if($("obs").value.trim()) L.push(`Observações: ${$("obs").value.trim()}`);
+  return L.join("\n");
+}
+function problems(){
+  const p=rules().filter(r=>r.startsWith("Cookies"));
+  if(!$("nome").value.trim()) p.push("Informe seu nome.");
+  const d=$("data").value; if(!d) p.push("Escolha a data desejada.");
+  else if(d<minDate()) p.push(`A data mínima para este pedido é ${br(minDate())}.`);
+  else if(new Date(d+"T12:00").getDay()===0) p.push("Não funcionamos aos domingos. Escolha outro dia.");
+  else if(cart.some(l=>l.id==="sort")){ const wd=new Date(d+"T12:00").getDay(); if(wd!==5&&wd!==6) p.push("A caixinha sortida só sai às sextas e sábados, até 13h."); }
+  if(!$("endW").hidden && !$("endereco").value.trim()) p.push("Informe o endereço de entrega.");
+  return p;
+}
+function buildLink(){ $("send").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message())}`; }
+$("form").addEventListener("input",()=>{ $("endW").hidden=!$("entrega").value.startsWith("Entrega"); $("err").textContent=""; buildLink(); });
+$("form").addEventListener("submit",e=>e.preventDefault());
+$("send").addEventListener("click",e=>{ const p=problems(); buildLink(); if(p.length){ e.preventDefault(); $("err").textContent=p.join(" "); } });
+const open=v=>document.body.classList.toggle("open",v);
+$("openBag").onclick=()=>open(true); $("fbar").onclick=()=>open(true); $("closeBag").onclick=()=>open(false); $("shade").onclick=()=>open(false);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") open(false); });
+document.querySelectorAll(".cp").forEach(b=>b.addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(b.dataset.cp); b.textContent="Copiado ✓"; }catch(_){ b.textContent="Copie manualmente"; } setTimeout(()=>b.textContent="Copiar",2000); }));
+render();
+}
+</script>
+</body>
+</html>
