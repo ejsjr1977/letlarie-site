@@ -336,5 +336,25 @@ document.querySelectorAll(".cp").forEach(b=>b.addEventListener("click",async()=>
 render();
 }
 </script>
+<style>
+/* Ajustes para celular (21/12/2026): nome sem repetição e títulos menores */
+@media(max-width:600px){
+ .top img{height:24px}
+ .bag{padding:8px 16px;font-size:15px;min-height:40px}
+ .brand{margin-bottom:10px}
+ .brand img{display:none}
+ .brand span{padding-left:0;font-size:15px;margin-top:0}
+ .hero h1{font-size:27px}
+ .hero p{font-size:15px;margin:10px 0 16px}
+ .cat h2{font-size:27px}
+ .cat .lead{font-size:15px;margin:6px 0 16px}
+ .card h3{font-size:20px}
+ .card .d{font-size:14px}
+ .price{font-size:18px}
+ .info h3{font-size:21px}
+ .story p{font-size:15px}
+ .dh h2{font-size:26px}
+}
+</style>
 </body>
 </html>
