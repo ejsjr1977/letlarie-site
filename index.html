@@ -207,7 +207,7 @@ body.open .shade{display:block}body.open .drawer{transform:none}
 {
 const P = window.LL_PRECOS.itens;
 const WHATSAPP = "5583991037450";
-const R = v => "R$ " + v.toFixed(2).replace(".", ",");
+const R = v => "R$\u00a0" + v.toFixed(2).replace(".", ",");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const cookieSab = ["Tradicional com chocolate","Chocolate com chocolate","Chocolate com ninho","Café","Chocolate com caramelo salgado","Limão siciliano com frutas vermelhas","Oreo","Red velvet","Bem-casado"];
 const gour = ["Ninho com nutella","Doce de leite com banana caramelizada","Churros","Coco queimado","Romeu e Julieta","Surpresa de uva","Crocante de amendoim com nutella","Café","Caramelo salgado","Beijinho","Casadinho"];
@@ -354,6 +354,15 @@ render();
  .info h3{font-size:21px}
  .story p{font-size:15px}
  .dh h2{font-size:26px}
+ .card .in{padding:14px;gap:8px}
+ .card label{font-size:13px}
+ .card select{min-height:42px;padding:6px 10px}
+ .card .row{gap:8px}
+ .card .price{font-size:16px;flex:none}
+ .card .step{flex:none}
+ .card .step button{width:34px;height:38px;font-size:18px}
+ .card .step output{min-width:26px}
+ .card .add{padding:8px 14px;min-height:40px;font-size:15px;flex:none}
 }
 </style>
 </body>
