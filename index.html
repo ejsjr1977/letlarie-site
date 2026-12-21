@@ -254,7 +254,7 @@ menu.innerHTML = cats.map(c=>`<section class="band cat" id="${c.id}"><div class=
 const readOpts = card => { const o={}; card.querySelectorAll("select").forEach(s=>o[s.dataset.o]=s.value); return o; };
 const lineVal = (it,o,q) => { const p=it.price(o); return p===null?null:p*q; };
 const money = v => v===null?"A combinar":R(v);
-const refreshCard = card => { const it=all[card.dataset.id]; if(it.imgFor) card.querySelector("img").src="img/"+pic(it,readOpts(card))+".jpg"; card.querySelector(".price").textContent=money(lineVal(it,readOpts(card),+card.querySelector("output").value)); };
+const refreshCard = card => { const it=all[card.dataset.id]; if(it.imgFor) card.querySelector("img").src="img/"+pic(it,readOpts(card))+".jpg"; const pe=card.querySelector(".price"),pv=lineVal(it,readOpts(card),+card.querySelector("output").value); pe.textContent=money(pv); pe.classList.toggle("comb",pv===null); };
 document.querySelectorAll(".card").forEach(refreshCard);
 const fillDyn = c => { const it=all[c.dataset.id]; if(!it.dyn) return; const v=c.querySelector(`select[data-o="${it.dyn.on}"]`).value, list=it.dyn.map[v];
   it.dyn.targets.forEach((t,k)=>{ const sel=c.querySelector(`select[data-o="${t}"]`); sel.innerHTML=list.map(x=>`<option>${esc(x)}</option>`).join(""); sel.selectedIndex=Math.min(k,list.length-1); }); };
@@ -343,6 +343,27 @@ render();
 .top nav a{background:var(--card);border:1.5px solid var(--line);font-weight:800;color:var(--choc);padding:8px 14px;transition:background .2s,color .2s}
 .top nav a:hover{background:var(--card);border-color:var(--car)}
 .top nav a[aria-current=true]{background:var(--choc);color:var(--onchoc);border-color:var(--choc)}
+/* Computador e celular (21/12/2026): cartões compactos e seções mais próximas */
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card .row{gap:8px}
+.card .price{flex:none;font-size:18px}
+.card .price.comb{font-size:14px;line-height:1.2;max-width:5.5em;white-space:normal}
+.card .step{flex:none}
+.card .step button{width:38px;height:40px;font-size:18px}
+.card .step output{min-width:28px}
+.card .add{padding:8px 14px;min-height:42px;flex:none}
+@media(min-width:601px) and (max-width:900px){
+ .card .in{padding:14px}
+ .card .price{font-size:16px}
+ .card .step button{width:32px}
+ .card .step output{min-width:24px}
+ .card .add{font-size:15px;padding:8px 12px}
+}
+@media(min-width:601px){
+ .cat{padding-top:32px;padding-bottom:40px}
+ .cat .lead{margin:6px 0 18px}
+ .info .cols{margin-top:12px}
+}
 /* Ajustes para celular (21/12/2026): nome sem repetição e títulos menores */
 @media(max-width:600px){
  .top img{height:24px}
