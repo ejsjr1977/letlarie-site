@@ -67,12 +67,12 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .p1{left:2%;top:6%;transform:rotate(-6deg)}.p2{left:30%;top:0;transform:rotate(3deg);z-index:2}.p3{right:0;top:14%;transform:rotate(7deg)}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.pics{aspect-ratio:6/5}}
 </style>
-<section class="band"><div class="wrap hero">
+<section class="band hb"><div class="wrap hero">
   <div>
     <div class="brand"><img src="img/logo.png" alt="Let Larie"><span>doces, bolos e cookies</span></div>
     <h1>Encomende seus doces sem sair de casa</h1>
     <p>Escolha cookies, brigadeiros, caixinhas e bolos, monte sua sacola e envie o pedido pronto pelo WhatsApp. A gente confirma a data, a entrega e o pagamento com você.</p>
-    <a class="btn" href="#cookies" style="display:inline-grid;place-items:center;text-decoration:none">Ver cardápio</a>
+    <a class="btn vc" href="#cookies" style="display:inline-grid;place-items:center;text-decoration:none">Ver cardápio</a>
   </div>
   <div class="pics" aria-hidden="true">
     <div class="pol p1"><img src="img/bolo-brigadeiros.jpg" alt=""><span>Lady Mary</span></div>
@@ -338,12 +338,22 @@ render();
 </script>
 <style>
 .tl{flex:none}.tl small{display:none}
+/* Abas em destaque */
+.top nav{gap:6px;align-items:center}
+.top nav a{background:var(--card);border:1.5px solid var(--line);font-weight:800;color:var(--choc);padding:8px 14px;transition:background .2s,color .2s}
+.top nav a:hover{background:var(--card);border-color:var(--car)}
+.top nav a[aria-current=true]{background:var(--choc);color:var(--onchoc);border-color:var(--choc)}
 /* Ajustes para celular (21/12/2026): nome sem repetição e títulos menores */
 @media(max-width:600px){
  .top img{height:24px}
  .bag{padding:8px 16px;font-size:15px;min-height:40px}
  .brand{margin-bottom:10px}
  .brand{display:none}
+ .hb{padding-top:14px;padding-bottom:18px}
+ .hero p{margin-bottom:0}
+ .vc{display:none!important}
+ .top nav{gap:4px}
+ .top nav a{padding:7px 8px;font-size:13.5px;flex:1 1 auto;text-align:center;min-height:38px;display:flex;align-items:center;justify-content:center}
  .tl{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
  .tl small{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--tag);margin-top:3px;white-space:nowrap}
  .hero h1{font-size:27px}
@@ -367,5 +377,15 @@ render();
  .card .add{padding:8px 14px;min-height:40px;font-size:15px;flex:none}
 }
 </style>
+<script>
+{
+const links=[...document.querySelectorAll('.top nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const marcar=()=>{const y=(document.querySelector('.top')?.offsetHeight||0)+24;let atual=null;
+  for(const s of secs){if(s.getBoundingClientRect().top<=y)atual=s.id}
+  links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+atual?'true':'false'))};
+addEventListener('scroll',marcar,{passive:true});addEventListener('resize',marcar);marcar();
+}
+</script>
 </body>
 </html>
