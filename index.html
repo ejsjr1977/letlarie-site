@@ -194,6 +194,7 @@ body.open .shade{display:block}body.open .drawer{transform:none}
         <label id="endW" hidden>Endereço de entrega (João Pessoa, Bayeux, Cabedelo ou Santa Rita)<input id="endereco" autocomplete="street-address"></label>
         <label>Forma de pagamento<select id="pag"><option>Pix</option><option>Link para pagamento com cartão</option><option>Cartão na entrega</option><option>Dinheiro</option></select></label>
         <p class="note" id="payNote">Trabalhamos com 50% de entrada na reserva e o restante na entrega.</p>
+        <label id="quantoW">Quanto vai pagar agora?<select id="quanto"><option value="50">Entrada de 50%</option><option value="100">Valor integral</option></select></label>
         <label>Observações<textarea id="obs" rows="3" placeholder="Ex.: sabores do cento, mensagem do presente, horário"></textarea></label>
         <p class="warn" id="err" role="alert"></p>
         <a class="btn send" id="send" href="#" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
@@ -295,6 +296,7 @@ function render(){
    <div class="step"><button data-q="${i}" data-s="-1" aria-label="Menos">−</button><output>${l.q}</output><button data-q="${i}" data-s="1" aria-label="Mais">+</button></div></div>`}).join("")
    : `<p class="empty">Sua sacola está vazia.<br>Escolha seus doces no cardápio.</p>`;
   $("payNote").textContent = soPronta()? "Cookies a pronta entrega: pagamento do valor integral." : "Trabalhamos com 50% de entrada na reserva e o restante na entrega.";
+  quantoUpd();
   $("checkout").hidden=!cart.length; $("total").textContent=R(total());
   $("totNote").textContent = hasCombinar()? "Itens personalizados têm valor a combinar e não entram no total." : "";
   $("rules").textContent=rules().join(" "); $("data").min=minDate(); buildLink();
@@ -307,12 +309,25 @@ $("lines").addEventListener("click",e=>{
 });
 
 const br = s => s.split("-").reverse().join("/");
+const PIX = "(83) 99103-7450 ou CNPJ 49.736.778/0001-52";
+const metade = () => Math.round(total()*50)/100;
+function quantoUpd(){
+  const w=$("quantoW"), sel=$("quanto"); w.hidden = $("pag").value!=="Pix" || soPronta();
+  sel.options[0].textContent=`Entrada de 50% (${R(metade())})`; sel.options[1].textContent=`Valor integral (${R(total())})`;
+}
 function message(){
   const L=["Olá, Let Larie! Quero fazer uma encomenda:",""];
   cart.forEach(l=>{const it=all[l.id]; L.push(`• ${l.q} ${it.unit} ${it.n}${lineTxt(l)?" — "+lineTxt(l):""}: ${money(lineVal(it,l.o,l.q))}`);});
   L.push("",`Total dos produtos: ${R(total())}${hasCombinar()?" + itens a combinar":""}`,`Nome: ${$("nome").value.trim()}`,`Data desejada: ${$("data").value?br($("data").value):"-"}`,`Entrega: ${$("entrega").value}`);
   if(!$("endW").hidden) L.push(`Endereço: ${$("endereco").value.trim()}`);
-  L.push(`Pagamento: ${$("pag").value} (${soPronta()?"valor integral, pronta entrega":"50% de entrada na reserva"})`); if($("obs").value.trim()) L.push(`Observações: ${$("obs").value.trim()}`);
+  if($("pag").value==="Pix"){
+    const integral = soPronta() || $("quanto").value==="100";
+    L.push(`Pagamento: Pix — ${soPronta()?"valor integral (pronta entrega)":integral?"valor integral":"entrada de 50%"}`);
+    L.push(`Chave Pix: ${PIX}`);
+    L.push(`Valor a pagar: ${R(integral?total():metade())}${hasCombinar()?" + itens a combinar":""}`);
+    L.push("Vou aguardar a confirmação de vocês para fazer o Pix.");
+  } else L.push(`Pagamento: ${$("pag").value} (${soPronta()?"valor integral, pronta entrega":"50% de entrada na reserva"})`);
+  if($("obs").value.trim()) L.push(`Observações: ${$("obs").value.trim()}`);
   return L.join("\n");
 }
 function problems(){
@@ -326,7 +341,7 @@ function problems(){
   return p;
 }
 function buildLink(){ $("send").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message())}`; }
-$("form").addEventListener("input",()=>{ $("endW").hidden=!$("entrega").value.startsWith("Entrega"); $("err").textContent=""; buildLink(); });
+$("form").addEventListener("input",()=>{ $("endW").hidden=!$("entrega").value.startsWith("Entrega"); $("err").textContent=""; quantoUpd(); buildLink(); });
 $("form").addEventListener("submit",e=>e.preventDefault());
 $("send").addEventListener("click",e=>{ const p=problems(); buildLink(); if(p.length){ e.preventDefault(); $("err").textContent=p.join(" "); } });
 const open=v=>document.body.classList.toggle("open",v);
